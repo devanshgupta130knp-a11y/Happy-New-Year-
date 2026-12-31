@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy New Year 2027, Nishtha</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0614;display:grid;place-items:center;min-height:100dvh;overflow:hidden;font-family:Poppins,sans-serif;color:#fff}
+/* 9:16 stage; fills the whole screen on tall phones */
+#stage{position:relative;overflow:hidden;width:min(100vw,56.25dvh);height:min(100dvh,177.78vw);container-type:size;cursor:pointer;user-select:none;
+ background:radial-gradient(ellipse 90% 30% at 50% 88%,#8b4fd855,transparent 70%),linear-gradient(#1a0f2e,#281447)}
+@media(max-aspect-ratio:9/16){#stage{width:100vw;height:100dvh}}
+#glow{position:absolute;inset:0;background:radial-gradient(ellipse 110% 40% at 50% 104%,#ffb347cc,#d9822b44 45%,transparent 75%);opacity:0;transition:opacity 2s}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.scene{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8cqh 7cqw;gap:2.5cqh}
+.scene.on{display:flex}
+h1{font-size:11cqw;line-height:1.1}h2{font-size:7.5cqw;line-height:1.25}
+p{font-size:4.3cqw;line-height:1.6}
+em{display:block;font-family:'Playfair Display',serif;color:#f0cc7b}
+.big{font-size:19cqw;line-height:1.1}
+.eye{font-size:3.2cqw;letter-spacing:.3em;color:#f0cc7b}
+.in{opacity:0;animation:in .7s var(--d,0s) forwards}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lantern{width:42cqw;filter:drop-shadow(0 0 22px #ff9d3c)}
+.float{animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-3cqh)}}
+.mini{position:absolute;width:13cqw;opacity:.45;filter:blur(2px)}
+#fly{transition:transform .8s ease-in,opacity .3s .6s}
+#fly.go{transform:translateY(-28cqh) scale(.5);opacity:0}
+.sign{align-self:flex-end;font-size:6cqw}
+/* rockets */
+#rockets{width:80cqw;overflow:visible;margin-top:auto}
+.r{transition:transform .7s cubic-bezier(.5,0,.9,.5),opacity .15s .6s}
+.r.go{transform:translateY(-260px);opacity:0}
+.wish{width:100%;font-size:5cqw;font-weight:700;opacity:0;transition:opacity .5s}
+.wish.show{opacity:1}
+svg text{fill:#fff;font-weight:700;font-size:21px}
+/* promise card */
+#card{background:#faf3e0;color:#3b2352;border-radius:5cqw;width:82cqw;padding:5cqw;box-shadow:0 12px 40px #0007}
+#card b{color:#c99a3b;font-size:7cqw}
+#promise{font:italic 700 6cqw 'Playfair Display',serif;min-height:19cqw;display:grid;place-items:center;transition:opacity .3s}
+.dots i{display:inline-block;width:2cqw;height:2cqw;border-radius:50%;background:#d8cbb0;margin:0 1cqw}
+.dots i.a{background:#7a3fb0}
+/* champagne */
+.toast{display:flex;justify-content:center;height:34cqh}
+.toast svg{height:100%;animation:clink 1s ease-out forwards;transform-origin:bottom center}
+.toast svg:first-child{--x:-70cqw;--a:13deg}.toast svg:last-child{--x:70cqw;--a:-13deg;margin-left:3cqw}
+@keyframes clink{from{transform:translateX(var(--x))}to{transform:rotate(var(--a))}}
+/* polaroids */
+#s7{justify-content:flex-start;gap:1cqh;padding-top:4cqh;padding-bottom:2cqh}
+#s7 .eye,#s7 h2{align-self:flex-start;text-align:left}
+#s7 .lantern{width:14cqw}
+.stack{position:relative;width:100%;flex:1}
+.pol{position:absolute;left:50%;top:0;width:min(52cqw,29cqh);margin-left:calc(min(52cqw,29cqh) / -2);background:#fff;padding:2.5cqw 2.5cqw 8cqw;box-shadow:0 10px 30px #0009;opacity:0;animation:drop .8s var(--d) forwards}
+.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#cbb8e0;color:#3b2352}
+@keyframes drop{from{opacity:0;transform:translateY(-25cqh) rotate(0)}to{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--a))}}
+.stack.away{transition:transform 1s ease-in,opacity 1s;transform:translateY(-12cqh);opacity:0}
+/* finale */
+.abs{position:absolute;left:7cqw;right:7cqw}
+.line{top:42%;font-size:10cqw;opacity:0;animation:blink 1s var(--d) forwards}
+@keyframes blink{30%,70%{opacity:1}to{opacity:0}}
+#final{display:flex;flex-direction:column;gap:2.5cqh;top:30%}
+#bar{position:absolute;left:0;bottom:0;height:3px;background:#f0cc7b}
+/* centred photos */
+.stack{position:absolute;inset:0;flex:none}
+.pol{top:50%;width:min(68cqw,37cqh);margin-left:calc(min(68cqw,37cqh) / -2);border-radius:2px;background:linear-gradient(135deg,#fff,#f1ece2);box-shadow:0 2px 4px #0008,0 18px 40px #000b}
+.pol::before{content:"";position:absolute;top:-10px;left:36%;width:28%;height:22px;background:#f3e3b8bb;transform:rotate(-3deg);box-shadow:0 1px 3px #0004}
+@keyframes drop{from{opacity:0;transform:translateY(-110%) scale(1.15)}to{opacity:1;transform:translate(var(--x),calc(-50% + var(--y))) rotate(var(--a))}}
+#fly{width:42cqw}
+#s7 [data-lantern]{width:14cqw;position:absolute;right:6cqw;bottom:6cqh}
+#s7 [data-lantern]+div{position:absolute;right:10cqw;bottom:2cqh}
+/* realism */
+#card{background:radial-gradient(circle at 30% 20%,#fffdf6,#f3e6c8);box-shadow:0 2px 3px #0006,0 22px 45px #000a,inset 0 0 30px #b8955533}
+.toast svg,#rockets,.popper{filter:drop-shadow(0 8px 12px #000a)}
+.lantern,[data-lantern] svg{filter:drop-shadow(0 0 14px #ff9d3c) drop-shadow(0 0 40px #ff7a1a99)}
+</style>
+</head>
+<body>
+<main id="stage" tabindex="0" aria-label="New Year story. Tap or press Enter for the next scene.">
+<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="paper" cx=".5" cy=".7" r=".75"><stop offset="0" stop-color="#fff2b0" stop-opacity="1"/><stop offset="0.45" stop-color="#ffa23c" stop-opacity="1"/><stop offset="1" stop-color="#b83a12" stop-opacity="1"/></radialGradient><linearGradient id="gold" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8a6120" stop-opacity="1"/><stop offset="0.35" stop-color="#ffe9a8" stop-opacity="1"/><stop offset="0.6" stop-color="#d9a93f" stop-opacity="1"/><stop offset="1" stop-color="#7a521a" stop-opacity="1"/></linearGradient><linearGradient id="purple" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2f1352" stop-opacity="1"/><stop offset="0.35" stop-color="#a66be0" stop-opacity="1"/><stop offset="1" stop-color="#2f1352" stop-opacity="1"/></linearGradient><linearGradient id="maroon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#40091f" stop-opacity="1"/><stop offset="0.35" stop-color="#c8416f" stop-opacity="1"/><stop offset="1" stop-color="#40091f" stop-opacity="1"/></linearGradient><linearGradient id="glass" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.25" stop-color="#fff" stop-opacity="0.08"/><stop offset="0.75" stop-color="#fff" stop-opacity="0.05"/><stop offset="1" stop-color="#fff" stop-opacity="0.45"/></linearGradient><linearGradient id="wine" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff0b8" stop-opacity="1"/><stop offset="0.5" stop-color="#eeb640" stop-opacity="1"/><stop offset="1" stop-color="#a86a12" stop-opacity="1"/></linearGradient></defs></svg>
+<div id="glow"></div>
+<canvas id="c"></canvas>
+
+<section class="scene">
+ <div class="eye in">FROM YASHWIN</div>
+ <h1 class="in" style="--d:.2s">Happy<br>New Year,</h1>
+ <em class="big in" style="--d:.5s">Nishtha</em>
+ <p class="in" style="--d:.9s">I wanted to be the first to wish you this year, because my 2027 starts with you.</p>
+</section>
+
+<section class="scene">
+ <h2 class="in">I wrote you something</h2>
+ <div id="fly"><div class="float" data-lantern></div></div>
+ <div class="mini float" style="left:8%;top:35%" data-lantern></div>
+ <div class="mini float" style="right:9%;top:55%" data-lantern></div>
+ <p class="in" style="--d:.4s">Watch where it goes ✨</p>
+</section>
+
+<section class="scene">
+ <h2 class="in">A note for you</h2>
+ <p class="in" style="--d:.3s">Nishtha, thank you for making 2026 so happy.</p>
+ <p class="in" style="--d:.8s">Loving you is my favourite thing in the world.</p>
+ <p class="in" style="--d:1.3s">In 2027 I just want more of us: same love, and me right next to you.</p>
+ <em class="sign in" style="--d:1.8s">— Yashwin</em>
+ <em class="in" style="--d:2.2s;font-size:4.2cqw">P.S. I sent three more wishes up with it, just for you.</em>
+</section>
+
+<section class="scene">
+ <div class="wish">Blessed with peace and love</div>
+ <svg class="wish" viewBox="0 0 300 60"><path id="arc" d="M20 52Q150 6 280 52" fill="none"/><text text-anchor="middle"><textPath href="#arc" startOffset="50%">Success in all you do</textPath></text></svg>
+ <div class="wish">Joy in every little thing you do</div>
+ <svg id="rockets" viewBox="0 0 240 250"></svg>
+</section>
+
+<section class="scene">
+ <h2 class="in">What I promise you<em>in 2027</em></h2>
+ <div id="card" class="in" style="--d:.5s"><b>♥</b><div id="promise"></div><div class="dots"><i></i><i></i><i></i></div></div>
+ <svg class="popper" style="width:38cqw;margin-top:3cqh" viewBox="0 0 100 120"><path d="M10 20L90 20L50 115Z" fill="url(#purple)"/><path d="M22 48L71 64M34 76L60 85" stroke="#f0cc7b" stroke-width="9"/><ellipse cx="50" cy="20" rx="40" ry="9" fill="url(#gold)"/></svg>
+</section>
+
+<section class="scene">
+ <div class="toast" data-flutes></div>
+ <h2 class="in" style="--d:1s">My first toast of 2027<em>is to you, Nishtha.</em></h2>
+ <p class="in" style="--d:1.6s">And to every dream I have for us in 2027.</p>
+</section>
+
+<section class="scene" id="s7">
+ <div class="eye in">WHAT I'M MANIFESTING</div>
+ <h2 class="in">More of these,<em>in 2027</em></h2>
+ <div class="float" data-lantern></div>
+ <div style="background:#faf3e0;color:#c0455e;padding:0 3cqw;border-radius:2cqw">♥</div>
+ <div class="stack">
+  <div class="pol" style="--d:.6s;--a:-7deg;--x:-6cqw;--y:0cqh"><img src="photo1.jpeg" alt="photo1.jpeg"></div>
+  <div class="pol" style="--d:1.8s;--a:6deg;--x:6cqw;--y:1.5cqh"><img src="photo2.jpeg" alt="photo2.jpeg"></div>
+  <div class="pol" style="--d:3s;--a:-2deg;--x:0cqw;--y:3cqh"><img src="photo3.jpeg" alt="photo3.jpeg"></div>
+ </div>
+</section>
+
+<section class="scene">
+ <em class="abs line" style="--d:0s">Every wish,</em>
+ <em class="abs line" style="--d:1s">every promise,</em>
+ <em class="abs line" style="--d:2s">every dream,</em>
+ <em class="abs line" style="--d:3s">every moment...</em>
+ <p class="abs in" style="--d:4s;top:14%">...and they all lead back to you.</p>
+ <div class="abs" id="final">
+  <h1 class="in" style="--d:5s">You are my 2027.</h1>
+  <em class="in" style="--d:5.8s;font-size:9cqw">You are my love.</em>
+  <p class="in" style="--d:6.6s">Walking into 2027 by your side is the best thing on my list.</p>
+  <em class="in" style="--d:7.4s;font-size:6cqw">— Yashwin</em>
+  <p class="in" style="--d:8.5s;font-size:3cqw;opacity:.7">Tap to replay</p>
+ </div>
+</section>
+<div id="bar"></div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage'),cv=$('#c'),g=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- illustrations ---------- */
+const lantern=`<svg viewBox="0 0 100 130" width="100%"><path d="M20 18Q50 -4 80 18Q96 60 74 110H26Q4 60 20 18Z" fill="url(#paper)"/><path d="M35 12Q22 60 37 110M65 12Q78 60 63 110" stroke="#ffc97a" fill="none"/><path d="M50 78C22 58 34 36 50 51C66 36 78 58 50 78Z" fill="#fff3c4"/><rect x="28" y="110" width="44" height="7" rx="3" fill="url(#gold)"/></svg>`;
+$$('[data-lantern]').forEach(e=>e.innerHTML=lantern);
+const flute=`<svg viewBox="0 0 60 200"><path d="M10 8H50Q52 90 30 118Q8 90 10 8Z" fill="url(#glass)" stroke="#fff9" stroke-width="1.5"/><path d="M12 38H48Q47 90 30 114Q13 90 12 38Z" fill="url(#wine)"/><path d="M16 14Q15 70 25 100" stroke="#fffc" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="38" rx="18" ry="3" fill="#fff8d8"/><path d="M30 118V188M12 191H48" stroke="#fff" stroke-width="3"/><g fill="#fff8"><circle cx="24" cy="80" r="2"/><circle cx="34" cy="62" r="2.5"/><circle cx="28" cy="48" r="1.5"/></g></svg>`;
+$('[data-flutes]').innerHTML=flute+flute;
+const deco=['<path d="M0 26l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#f0cc7b"/>',
+ '<path d="M0 25v26M-12 38h24M-9 29l18 18M9 29l-18 18" stroke="#f0cc7b" stroke-width="2"/>',
+ '<path d="M-17 34l34-20M-17 58l34-20" stroke="#f0cc7b" stroke-width="6"/>'];
+$('#rockets').innerHTML=[0,1,2].map(i=>{const x=[60,120,180][i];
+ return `<g class="r"><g transform="rotate(${(i-1)*17} 120 225)"><g transform="translate(120 ${i==1?35:50})"><path d="M0 65V190" stroke="#c99a5b" stroke-width="5"/><path d="M0 65V190" stroke="#7a4a2a" stroke-width="5" stroke-dasharray="6 6"/><rect x="-17" y="10" width="34" height="62" rx="4" fill="url(#${i==1?'maroon':'purple'})"/>${deco[i]}<path d="M-20 12L0 -22L20 12Z" fill="url(#gold)"/></g></g></g>`}).join('')+
+ '<path d="M120 225L90 210V240ZM120 225L150 210V240ZM120 225l-14 24M120 225l14 24" fill="#f0cc7b" stroke="#f0cc7b" stroke-width="5"/>';
+
+/* ---------- particle effects (x, y are fractions of the stage) ---------- */
+let W,H,parts=[];
+function size(){W=stage.clientWidth;H=stage.clientHeight;const d=Math.min(devicePixelRatio,2);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+const stars=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()*1.5+.4,Math.random()*6]);
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+const GOLD=['#ffd77a','#f0cc7b','#fff6d8'],PARTY=[...GOLD,'#b77cff','#fff'];
+function add(x,y,vx,vy,color,o={}){parts.push({x:x*W,y:y*H,vx,vy,color,life:1,fade:.012,grav:.035,kind:'dot',r:rnd(1.2,3),spin:rnd(0,6),...o})}
+function burst(x,y,heart){const n=calm?30:90;for(let i=0;i<n;i++){const a=i/n*6.283;
+ let vx,vy;
+ if(heart){vx=16*Math.sin(a)**3*.22;vy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*.22}
+ else{const s=rnd(1,4.5);vx=Math.cos(a)*s;vy=Math.sin(a)*s}
+ add(x,y,vx,vy,pick(GOLD),{grav:heart?.008:.035})}}
+function confetti(x,y,n,up,env){for(let i=0;i<(calm?n/3:n);i++)add(x,y,rnd(-3,3),up?rnd(-9,-3):rnd(0,2),pick(PARTY),{kind:env&&i%9==0?'env':'bit',grav:up?.13:.01,fade:.007,r:rnd(3,6)})}
+
+function draw(t){
+ g.clearRect(0,0,W,H);
+ for(const [x,y,r,p] of stars){g.globalAlpha=.35+.65*Math.abs(Math.sin(t*1.5+p));g.fillStyle=p>3?'#f0cc7b':'#fff';g.beginPath();g.arc(x*W,y*H,r,0,7);g.fill()}
+ if(Math.random()<.15)add(Math.random(),1,rnd(-.2,.2),rnd(-1,-.4),pick(GOLD),{grav:0,fade:.005,r:1.5});
+ parts=parts.filter(p=>p.life>0);
+ for(const p of parts){p.vx*=.985;p.vy=p.vy*.985+p.grav;p.x+=p.vx;p.y+=p.vy;p.life-=p.fade;p.spin+=.1;
+  g.globalAlpha=Math.max(p.life,0);g.fillStyle=p.color;g.save();g.translate(p.x,p.y);
+  if(p.kind=='dot'){g.globalCompositeOperation='lighter';g.strokeStyle=p.color;g.lineWidth=p.r;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.lineTo(-p.vx*5,-p.vy*5);g.stroke();g.beginPath();g.arc(0,0,p.r,0,7);g.fill();g.globalAlpha*=.18;g.beginPath();g.arc(0,0,p.r*4,0,7);g.fill()}
+  else{g.rotate(p.spin);g.scale(1,Math.cos(p.spin*1.7));
+   if(p.kind=='env'){g.fillStyle='#fff';g.fillRect(-9,-6,18,12);g.fillStyle='#d9a93f';g.font='10px serif';g.fillText('♥',-4,4)}
+   else g.fillRect(-p.r,-p.r/3,p.r*2,p.r*.7)}
+  g.restore()}
+ g.globalAlpha=1}
+
+/* ---------- timeline: [seconds, events] ; change durations here ---------- */
+const promises=['Choosing you','Holding your hand, always','Cheering loudest for you'];
+function promise(i){const e=$('#promise');e.style.opacity=0;setTimeout(()=>{e.textContent=promises[i];e.style.opacity=1},250);$$('.dots i').forEach((d,j)=>d.classList.toggle('a',i==j))}
+function launch(i){$$('.r')[i].classList.add('go');setTimeout(()=>{if(cur!=3)return;burst([.25,.5,.75][i],.38);$$('.wish')[i].classList.add('show')},650)}
+const every=(from,to,step,fn)=>Array.from({length:Math.ceil((to-from)/step)},(_,i)=>[from+i*step,fn]);
+const scenes=[
+ [2.5,[]],
+ [2,[[.9,()=>$('#fly').classList.add('go')],[1.5,()=>burst(.5,.24,true)]]],
+ [3.5,[]],
+ [5.5,[[.3,()=>launch(0)],[1.7,()=>launch(1)],[3.1,()=>launch(2)]]],
+ [6,[[0,()=>promise(0)],[.6,()=>confetti(.5,.78,90,true,true)],[2,()=>promise(1)],[3,()=>confetti(.5,.78,60,true,true)],[4,()=>promise(2)]]],
+ [3.5,[[1,()=>{burst(.5,.3);confetti(.5,0,80)}]]],
+ [6.5,[[5.3,()=>$('.stack').classList.add('away')]]],
+ [9.5,[[0,()=>$('#glow').style.opacity=1],...every(4.6,9.5,.6,()=>{burst(rnd(.15,.85),rnd(.1,.45));confetti(Math.random(),0,8)})]]
+];
+let cur=-1,start=0,queue=[],done=false;
+function show(i){
+ cur=i;done=false;start=performance.now();queue=[...scenes[i][1]];
+ $$('.scene').forEach((s,j)=>s.classList.toggle('on',i==j));
+ $$('.go,.show,.away').forEach(e=>e.classList.remove('go','show','away'));
+ if(i<7)$('#glow').style.opacity=0;
+}
+function next(){parts=[];show((cur+1)%scenes.length)}
+stage.addEventListener('click',next);
+stage.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();next()}});
+function loop(now){
+ const t=Math.max(0,(now-start)/1000),len=scenes[cur][0];
+ while(queue.length&&queue[0][0]<=t)queue.shift()[1]();
+ const before=scenes.slice(0,cur).reduce((a,s)=>a+s[0],0);
+ $('#bar').style.width=(before+Math.min(t,len))/39*100+'%';
+ if(t>=len){if(cur<7)show(cur+1);else{done=true;if(Math.random()<.03){burst(rnd(.15,.85),rnd(.1,.45));confetti(Math.random(),0,8)}}}
+ draw(now/1000);requestAnimationFrame(loop)}
+show(0);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
